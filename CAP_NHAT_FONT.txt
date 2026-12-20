@@ -1,0 +1,9 @@
+NHỊP VIỆT 1.1 • CẬP NHẬT TIẾNG VIỆT CHO FULL STACK V1
+
+1. Dừng backend. Sao lưu thư mục backend/web và frontend hiện tại nếu đã chỉnh giao diện.
+2. Giải nén gói vá rồi chép gộp hai thư mục backend và frontend vào thư mục dự án có start.bat, chọn ghi đè tệp trùng tên. Không xóa các thư mục cũ. Bản vá không kèm ảnh bài mẫu, cần giữ các ảnh hiện có.
+3. Chạy lại start.bat rồi nhấn Ctrl+F5. Không cần cài font trên Windows, chạy npm hoặc sửa bài đã lưu.
+
+Nếu đã sửa mã React/CSS riêng, hãy so sánh và gộp thay đổi trong frontend trước khi build lại. Gói vá chứa phiên bản thay thế của main.jsx, style.css, extras.css, index.html và font mới. Các tệp backend/web đã được build cho V1 gốc.
+
+Font Be Vietnam Pro, giấy phép SIL OFL trong frontend/public/fonts/OFL.txt. Bộ chữ thường và nghiêng ở các mức 400, 500, 600 và 700. Chuẩn hóa Unicode NFC khi đọc, mở trình soạn thảo và dán nội dung. Không tự sửa database hoặc đoán dấu đã mất trong văn bản nguồn.

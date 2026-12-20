@@ -1,0 +1,270 @@
+.date {
+  border-left: 1px solid var(--line);
+  color: var(--sub);
+  margin-left: 10px;
+  padding-left: 20px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+}
+.action {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+.auth {
+  max-width: 455px;
+  margin: 55px auto;
+  padding: 35px;
+}
+.auth button {
+  width: 100%;
+}
+.avatar {
+  border-radius: 22px;
+  font-size: 13px;
+}
+.drawer a {
+  display: block;
+  padding: 8px;
+}
+.drawer .drop {
+  display: block;
+  position: static;
+  box-shadow: none;
+  padding: 0 0 0 14px;
+}
+.drop .drop {
+  position: static;
+  box-shadow: none;
+  padding: 0 10px;
+}
+.nav {
+  gap: 15px;
+}
+.nav > div {
+  white-space: nowrap;
+}
+.nav > div:nth-child(n + 13) {
+  display: none;
+}
+.story > div,
+.hero > * {
+  min-width: 0;
+}
+.rail .story > div {
+  flex: 1;
+}
+.comment {
+  border-left: 2px solid var(--line);
+  padding: 6px 0 8px 14px;
+  margin: 16px 0;
+}
+.comment p,
+.titleCell,
+.prose,
+pre,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+.titleCell {
+  min-width: 210px;
+}
+pre {
+  white-space: pre-wrap;
+}
+.titleCell p {
+  margin: 6px 0;
+}
+.cms aside small,
+aside small {
+  display: block;
+  letter-spacing: 2px;
+  padding: 8px;
+  color: #bed0e8;
+}
+aside a {
+  display: flex;
+  align-items: center;
+}
+.cms .story img {
+  width: 20%;
+}
+.cms .panel h2 {
+  font-size: 26px;
+}
+.plot,
+.tree {
+  max-height: 325px;
+  overflow: auto;
+}
+.plot {
+  padding-right: 6px;
+}
+.list img {
+  max-width: 90px;
+  vertical-align: middle;
+  margin-right: 15px;
+}
+.list button {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+.tree {
+  max-height: 230px;
+}
+.tree details {
+  font-size: 12px;
+  color: var(--sub);
+  cursor: pointer;
+}
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.tools input[type="color"] {
+  width: 32px;
+  padding: 3px;
+}
+.tools label {
+  margin: 0;
+}
+.tools button {
+  font-size: 12px;
+}
+.tiptap {
+  min-height: 460px;
+  padding: 24px;
+  outline: 0;
+  font: 18px/1.8 "Be Vietnam Pro", Inter, Arial, sans-serif;
+  border: 1px solid var(--line);
+}
+.tiptap img {
+  max-width: 100%;
+}
+.tiptap img.ProseMirror-selectednode {
+  outline: 3px solid var(--blue);
+}
+.tiptap td,
+.tiptap th,
+.prose td,
+.prose th {
+  border: 1px solid var(--line);
+}
+.prose {
+  overflow: auto;
+}
+.load {
+  width: min(90%, 900px);
+  margin: 50px auto;
+  background: var(--soft);
+  padding: 40px;
+}
+.cms .grid .panel h2 {
+  color: var(--blue);
+}
+.panel > .row {
+  margin: 10px 0;
+}
+.hero {
+  margin-top: 16px;
+}
+.cms > .between {
+  margin-bottom: 15px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+}
+.grid .asset {
+  align-self: start;
+}
+.lead {
+  background: #082548;
+}
+.lead > img {
+  object-position: center;
+}
+dialog output {
+  position: sticky;
+  display: block;
+  bottom: 0;
+  left: 0;
+  transform: none;
+}
+.primary.action {
+  color: white;
+}
+@media (max-width: 740px) {
+  header .row {
+    gap: 5px;
+  }
+  .date {
+    display: none;
+  }
+  .action {
+    padding: 7px 9px;
+  }
+  .tools {
+    position: static;
+  }
+  .cms header {
+    gap: 2px;
+  }
+  .cms .grid .panel h2 {
+    font-size: 19px;
+  }
+  .story p {
+    display: none;
+  }
+  .hero .rail h3 {
+    font-size: 16px;
+  }
+  .nav > div {
+    display: none;
+  }
+  .titleCell {
+    min-width: 150px;
+  }
+  .comment {
+    padding-left: 8px;
+  }
+}
+
+/* Giữ dấu không bị cắt khi đọc, soạn và xem trước bài cũ. */
+:is(.prose,.tiptap) :is(h1,h2,h3,h4,h5,h6) {
+  line-height: 1.48;
+  margin: 1.15em 0 .48em;
+  letter-spacing: normal;
+}
+:is(.prose,.tiptap) p { margin: .92em 0; }
+:is(.prose,.tiptap) :is(p,li,blockquote,td,th) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+:is(.prose,.tiptap) [style*="font-family" i]:not([style*="Inter" i]) {
+  font-family: "Be Vietnam Pro", Inter, Arial, sans-serif !important;
+}
+article .sapo {font-weight: 600;line-height:1.7;margin:1em 0;}
+article h1 {line-height: 1.37;}
+.prose blockquote p {margin:0}
+.prose blockquote {padding: 16px 20px;}
+@media(max-width:740px){
+  article .sapo {font-size:17px}
+  .prose blockquote {padding:12px}
+  .prose h2 {font-size:1.22em}
+}
