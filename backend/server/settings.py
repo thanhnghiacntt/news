@@ -90,5 +90,10 @@ EMAIL_HOST_PASSWORD = env("SMTP_PASSWORD", "")
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = env("FROM_EMAIL", "no-reply@example.com")
 SITE_URL = env("SITE_URL", "http://127.0.0.1:" + env("PORT", "8000")).rstrip("/")
+CSRF_TRUSTED_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in env("CSRF_TRUSTED_ORIGINS", SITE_URL).split(",")
+    if o.strip()
+]
 VERIFY = env("VERIFY_EMAIL", "0") == "1"
 PASSWORD_RESET_TIMEOUT = 3600
