@@ -694,7 +694,9 @@ function Browse() {
 }
 // Chuẩn hóa dấu sau khi giải mã các thực thể HTML, không sửa dữ liệu lưu trữ.
 function vietnameseHtml(html) {
-  const fragment = DOMPurify.sanitize(html || "", {RETURN_DOM_FRAGMENT: true});
+  const fragment = DOMPurify.sanitize(html || "", {
+    RETURN_DOM_FRAGMENT: true,
+  });
   fragment.normalize();
   const nodes = document.createTreeWalker(fragment, NodeFilter.SHOW_TEXT);
   while (nodes.nextNode()) {
@@ -1309,13 +1311,25 @@ function Records({ comments = false }) {
     let note = s == "rejected" ? prompt("Lý do từ chối") : "";
     if (
       (s == "rejected" && !note) ||
-      (["trash", "delete"].includes(s) && !confirm("Xác nhận xóa?"))
+      (["trash", "delete"].includes(s) && !confirm("Xác nhận xóa?")) ||
+      (s == "purge" &&
+        !confirm(
+          "Xóa vĩnh viễn " +
+            list.length +
+            " bài viết? Thao tác này không thể hoàn tác.",
+        ))
     )
       return;
     try {
       for (let x of list)
         await api(
-          comments ? (s == "delete" ? "removeComment" : "moderate") : "move",
+          comments
+            ? s == "delete"
+              ? "removeComment"
+              : "moderate"
+            : s == "purge"
+              ? "purge"
+              : "move",
           { id: x.id, state: s, version: x.version, note },
         );
       notify("Đã cập nhật");
@@ -1332,7 +1346,9 @@ function Records({ comments = false }) {
         spam: "Spam",
         delete: "Xóa",
       }
-    : { pending: "Gửi kiểm duyệt", trash: "Thùng rác" };
+    : status == "trash"
+      ? { draft: "Khôi phục", purge: "Xóa vĩnh viễn" }
+      : { pending: "Gửi kiểm duyệt", trash: "Thùng rác" };
   return (
     <>
       <Tabs
@@ -1571,12 +1587,30 @@ function Detail() {
               )}
               {me.role == "admin" && p.online && btn("withdrawn", "Thu hồi")}
               {own &&
-                (s == "trash"
-                  ? btn("draft", "Khôi phục")
-                  : (me.role == "admin" ||
-                      (!p.online &&
-                        ["draft", "revision", "rejected"].includes(s))) &&
-                    btn("trash", "Thùng rác"))}
+                (s == "trash" ? (
+                  <>
+                    {btn("draft", "Khôi phục")}
+                    <button
+                      onClick={async () => {
+                        if (
+                          !confirm(
+                            "Xóa vĩnh viễn bài viết này? Thao tác này không thể hoàn tác.",
+                          )
+                        )
+                          return;
+                        await mutate("purge", { id, version: p.version });
+                        location.hash = "cms/posts";
+                      }}
+                    >
+                      Xóa vĩnh viễn
+                    </button>
+                  </>
+                ) : (
+                  (me.role == "admin" ||
+                    (!p.online &&
+                      ["draft", "revision", "rejected"].includes(s))) &&
+                  btn("trash", "Thùng rác")
+                ))}
             </div>
           </Panel>
           <Panel title="Lịch sử xử lý">
@@ -1659,7 +1693,7 @@ function Writer({ initial }) {
     onUpdate: ({ editor }) => update("body", editor.getHTML()),
     editorProps: {
       transformPastedHTML: vietnameseHtml,
-      transformPastedText: text => text.normalize("NFC"),
+      transformPastedText: (text) => text.normalize("NFC"),
       handleDrop: (_, e) => {
         if (e.dataTransfer.files.length) {
           insert(e.dataTransfer.files);

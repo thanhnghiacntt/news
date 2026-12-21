@@ -413,6 +413,7 @@ def transition(u, b):
             and old in ["draft", "revision", "rejected", "withdrawn"]
         )
     elif new == "trash":
+        check(old != "trash", "Bài viết đã ở thùng rác")
         check(
             admin(u)
             or (
@@ -438,6 +439,17 @@ def transition(u, b):
     Notice.objects.create(
         user=p.author, text=p.work["title"] + " · " + new + " " + note
     )
+    return {}
+
+
+def purge(u, b):
+    p = Story.objects.select_for_update().get(pk=b["id"])
+    check(staff(u) and (admin(u) or p.author_id == u.pk))
+    check(p.state == "trash", "Chỉ xóa vĩnh viễn bài trong thùng rác")
+    check(p.version == b.get("version"), "Trạng thái đã đổi, hãy tải lại")
+    title = p.work.get("title", "")
+    p.delete()
+    log(u, "Xóa vĩnh viễn: " + title)
     return {}
 
 
@@ -815,6 +827,8 @@ def dispatch(request, a, b):
         return revision(u, b)
     if a == "move":
         return transition(u, b)
+    if a == "purge":
+        return purge(u, b)
     if a == "detail":
         p = Story.objects.get(pk=i)
         check(allowed(u, p) or u.pk == p.author_id)

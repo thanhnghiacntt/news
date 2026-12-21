@@ -37,6 +37,7 @@ Các biến môi trường thực tế ưu tiên hơn .env. Khởi động lại
 | HOST, PORT | Mặc định 127.0.0.1 và 8000 |
 | ALLOWED_HOSTS | Danh sách hostname cách nhau bằng dấu phẩy, không kèm cổng |
 | SITE_URL | URL gốc dùng cho liên kết email. Đổi cùng PORT hoặc tên miền |
+| CSRF_TRUSTED_ORIGINS | Các origin (kèm scheme) được phép gửi POST, cách nhau bằng dấu phẩy. Mặc định bằng SITE_URL. Bắt buộc đúng tên miền khi chạy sau reverse proxy HTTPS |
 | SECRET_KEY | Nếu bỏ trống sẽ tạo khóa trong data/secret. Lưu khóa ổn định và bảo vệ như mật khẩu |
 | VERIFY_EMAIL | 1 để yêu cầu xác thực email trước khi đăng nhập |
 | SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_TLS, FROM_EMAIL | Thông tin máy chủ thư và địa chỉ gửi. Khi chưa cấu hình, thư đặt lại mật khẩu và xác minh chỉ in ra console để thử cục bộ |
